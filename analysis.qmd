@@ -1,0 +1,18 @@
+# EDS-222 Statistics in the Environment: Analyzing 
+
+```{r}
+# Packages 
+library(tidyverse)
+library(janitor)
+library(gt)
+
+```
+
+
+```{r}
+# Load in data
+
+cal_data <- 
+
+
+```
