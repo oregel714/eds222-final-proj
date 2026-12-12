@@ -9,7 +9,7 @@
 <meta name="author" content="Mark Oregel">
 <meta name="dcterms.date" content="2026-12-11">
 
-<title>Do better</title>
+<title>Diesel PM Analysis: Orange County</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -128,6 +128,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#hypotheses" id="toc-hypotheses" class="nav-link" data-scroll-target="#hypotheses">Hypotheses:</a></li>
   <li><a href="#models" id="toc-models" class="nav-link" data-scroll-target="#models">Models</a></li>
+  <li><a href="#visualization-of-hypotheses" id="toc-visualization-of-hypotheses" class="nav-link" data-scroll-target="#visualization-of-hypotheses">Visualization of Hypotheses</a></li>
+  <li><a href="#interpretation-of-one-sided-t-test" id="toc-interpretation-of-one-sided-t-test" class="nav-link" data-scroll-target="#interpretation-of-one-sided-t-test">Interpretation of one-sided t-test</a></li>
+  </ul></li>
+  <li><a href="#answering-the-question" id="toc-answering-the-question" class="nav-link" data-scroll-target="#answering-the-question">Answering the question:</a>
+  <ul class="collapse">
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
   </ul>
@@ -137,7 +142,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Do better</h1>
+<h1 class="title">Diesel PM Analysis: Orange County</h1>
 <p class="subtitle lead">EDS 222: Statistics in the Environment</p>
 </div>
 
@@ -185,7 +190,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="question">Question:</h3>
 <p><strong>Are higher-poverty tracts exposed to more diesel particulate matter?</strong></p>
 <p>To provide insight into this question, I utilized data from the publicly accessible CalEnviroScreen 5.0 mapping tool which identifies communities in California that are most affected by sources of pollution displayed via census tract data.</p>
-<p>While not directly correlated to lead soil levels like the situation in Santa Ana, I wanted to explore an adjacent pollution burden that affects communities on the county level. A place like Orange County has many large freeways which run through it, and as of 2019, approximately 300,000 cars on a daily basis. Such volume includes large trucks which emit diesel particulate matter to communities along these freeways, many of which are often minority populations or classified under the poverty line (Ramirez et al., 2025). Thus, I chose this dataset as it possessed data on impoverished communities, diesel emissions, traffic, and populations.</p>
+<p>While not directly correlated to lead soil levels like the situation in Santa Ana, I wanted to explore an adjacent pollution burden that affects communities on the county level. A place like Orange County has many large freeways which run through it, and as of 2019, approximately 300,000 cars on a daily basis (Jackman, 2020). Such volume includes large trucks which emit diesel particulate matter to communities along these freeways, many of which are often minority populations or classified under the poverty line (Ramirez et al., 2025). Thus, I chose this dataset as it possessed data on impoverished communities, diesel emissions, traffic, and populations.</p>
 </section>
 <section id="variables-of-interest" class="level3">
 <h3 class="anchored" data-anchor-id="variables-of-interest">Variables of Interest:</h3>
@@ -276,7 +281,7 @@ Figure&nbsp;1: Causal relationships between poverty (POV) and diesel PM.
 </section>
 <section id="models" class="level3">
 <h3 class="anchored" data-anchor-id="models">Models</h3>
-<p>Model 1</p>
+<p><strong>Model 1</strong></p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -300,7 +305,12 @@ Multiple R-squared:  0.08713,   Adjusted R-squared:  0.08563
 F-statistic: 58.13 on 1 and 609 DF,  p-value: 9.471e-14</code></pre>
 </div>
 </div>
-<p>Model 2</p>
+<p><em>Interpretation:</em> - Intercept (-3.36): The predicted log(diesel) for a tract with 0% poverty. This is impossible.</p>
+<ul>
+<li><p>pov (0.0245): Each 1-point increase in poverty, diesel increases by 2.5%.</p></li>
+<li><p>Standard Error (0.0032): Uncertainty within the slope. Relatively small.</p></li>
+</ul>
+<p><strong>Model 2</strong></p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -325,40 +335,81 @@ Multiple R-squared:  0.2482,    Adjusted R-squared:  0.2457
 F-statistic: 100.4 on 2 and 608 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
+<p><em>Interpretation:</em> - Intercept (-3.83): The predicted log(diesel) for a tract with 0% poverty. This is impossible.</p>
+<ul>
+<li><p>pov (0.0166): Holding all else constant, each 1-point increase in poverty increases diesel by 1.7%.</p></li>
+<li><p>traffic (0.000746): Holding all else constant, each additional 100 vehicle-kilometer per hour per kilometer of road increases diesel by 7.5%.</p></li>
+</ul>
+</section>
+<section id="visualization-of-hypotheses" class="level3">
+<h3 class="anchored" data-anchor-id="visualization-of-hypotheses">Visualization of Hypotheses</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The two hypothesis lines: flat at the mean (H0) vs. the fitted slope (HA)</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>hyp_lines <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">hypothesis =</span> <span class="fu">c</span>(<span class="st">"H0: no association (slope = 0)"</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"HA: fitted slope from Model 1"</span>),</span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add two hypothesis lines (H0) and (H1)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>hypothesis_lines <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">hypothesis =</span> <span class="fu">c</span>(<span class="st">"H0: No relationship (slope = 0)"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"HA: Fitted slope from model 1"</span>),</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">intercept  =</span> <span class="fu">c</span>(<span class="fu">mean</span>(oc_transformed<span class="sc">$</span>log_diesel), <span class="fu">coef</span>(model_1)[[<span class="st">"(Intercept)"</span>]]),</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">slope      =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">coef</span>(model_1)[[<span class="st">"pov"</span>]])</span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(oc_transformed, <span class="fu">aes</span>(<span class="at">x =</span> pov, <span class="at">y =</span> log_diesel)) <span class="sc">+</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.35</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">data =</span> hyp_lines,</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>              <span class="fu">aes</span>(<span class="at">intercept =</span> intercept, <span class="at">slope =</span> slope,</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>                  <span class="at">color =</span> hypothesis, <span class="at">linetype =</span> hypothesis),</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>              <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"grey40"</span>, <span class="st">"steelblue"</span>)) <span class="sc">+</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"dashed"</span>, <span class="st">"solid"</span>)) <span class="sc">+</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Population below 2x poverty line (%)"</span>,</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"log(Diesel PM)"</span>,</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot </span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(oc_transformed, </span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">aes</span>(<span class="at">x =</span> pov, </span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> log_diesel)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot all census tracts</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.35</span>, </span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Add hypothesis lines</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">data =</span> hypothesis_lines,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>              <span class="fu">aes</span>(<span class="at">intercept =</span> intercept, <span class="at">slope =</span> slope,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>                  <span class="at">color =</span> hypothesis, <span class="at">linetype =</span> hypothesis),</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>                    <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Set colors for lines </span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"steelblue"</span>)) <span class="sc">+</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Set line type </span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"dashed"</span>, <span class="st">"solid"</span>)) <span class="sc">+</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Change axis titles </span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Population below twice the poverty line (%)"</span>,</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"log(Diesel) PM"</span>,</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep theme simple </span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Set legend </span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog_post_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-hypothesis" class="quarto-float quarto-figure quarto-figure-center anchored" width="672">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hypothesis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="blog_post_files/figure-html/fig-hypothesis-1.png" id="fig-hypothesis" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-hypothesis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>The flat dashed line is perfectly horizontal as it assumes the null hypothesis that there is no relationship between poverty percentage and diesel PM variables. The solid blue line (fitted line) shows a slightly positive relationship between the two variables. The data points are spread widely above and below the fitted line which means that tracts of similar poverty percentage can have differing diesel emissions.</p>
 </section>
+<section id="interpretation-of-one-sided-t-test" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-of-one-sided-t-test">Interpretation of one-sided t-test</h3>
+<ul>
+<li><p><strong>Model 1:</strong> t = 7.6, p &lt; 0.001</p></li>
+<li><p><strong>Model 2:</strong> t = 5.6, p &lt; 0.001</p></li>
+</ul>
+<p>Based on our p-values and using a significance level of a = 0.05, we reject the null hypothesis in both models. The p-value implies if poverty had no effect on diesel, a slope as large as we have observed would almost never occur by chance. Something to note, however, is the census tracts are technically spatially dependent. The addition of the traffic variable not only accounts for the confounder, but it helps explain how much roads contribute to diesel PM overall. One thing to note about the</p>
+</section>
+</section>
+<section id="answering-the-question" class="level2">
+<h2 class="anchored" data-anchor-id="answering-the-question">Answering the question:</h2>
+<p>There is evidence to suggest that diesel PM pollution is unevenly distributed acorss Orange County. However, there is a caveat with one of the assumptions of an OLS linear regression. The census tracts are not spatially independent which means the diesel PM emissions that one census tract is experiencing is very likely to be similar to the surrounding census tracts. A future expansion of this work would involve accounting for this spatial independency such as a Moran’s I test for spatial correlation based on tract locations.</p>
 <section id="references" class="level3">
 <h3 class="anchored" data-anchor-id="references">References</h3>
+<p>¡plo-no! Santa Ana. OCEJ. (n.d.). https://www.ocej.org/plonosantana</p>
 <p>Ramirez, A. F., Proussaloglou, E., Loukaitou-Sideris, A., &amp; Wasserman, J. L. (2025). Exposing Freeway Inequalities in the Suburbs: The Cases of Pasadena and Pacoima. Journal of Planning History. https://doi.org/10.1177_15385132241265974</p>
+<p>Jackman, M. (2020). Traffic Flow Map 2019. Maps.octa.net. https://maps.octa.net/portal/home/item.html?id=28a4ae4fb1e745d19178ec2946579a92</p>
+<p>California Office of Environmental Health Hazard Assessment. (2026). CalEnviroScreen 5.0 [Data set]. California Open Data. https://data.ca.gov/<span class="citation" data-cites="california-office-of-environmental-health-hazard-assessment/calenviroscreen-5-0">@california-office-of-environmental-health-hazard-assessment/calenviroscreen-5-0</span></p>
 </section>
 </section>
 
