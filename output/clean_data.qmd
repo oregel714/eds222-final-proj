@@ -86,3 +86,24 @@ ggplot(oc_transformed,
   theme_minimal()
 
 ```
+
+Making DAG 
+```{mermaid}
+%%| label: fig-dag
+%%| fig-cap: "Causal relationships between poverty (POV) and diesel PM."
+flowchart LR
+    Traffic --> Diesel
+    Traffic --> Poverty
+    Poverty ==> Diesel
+
+```
+
+Models 1 and 2 
+```{r}
+# Simple regression
+model_1 <- lm(log_diesel ~ pov, data = oc_transformed)
+
+# Multiple linear regression
+model_2 <- lm(log_diesel ~ pov + traffic, data = oc_transformed)
+
+```
