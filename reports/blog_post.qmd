@@ -1,0 +1,21 @@
+# Do better 
+
+```{r}
+# Load necessary packages
+library(tidyverse) 
+library(janitor)
+library(gt)
+```
+
+
+```{r}
+# Load in data
+
+cal_data <- read.csv('data/calenviroscreen50_070126.csv')
+
+```
+
+# 
+```{r}
+
+```

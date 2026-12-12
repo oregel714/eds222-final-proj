@@ -1,0 +1,88 @@
+### Analyzing extent of data
+
+```{r}
+# Load necessary packages
+library(tidyverse) 
+library(janitor)
+library(gt)
+```
+
+## Clean data 
+```{r}
+# Load in dataframe
+cal_data <- read.csv('data/calenviroscreen50_070126.csv')
+
+# Filter to Orange County
+oc <- cal_data |> 
+    filter(county == 'Orange')
+
+# Filter to columns of interest 
+oc_filtered <- oc |> 
+    select(c('tract', 'diesel', 'pov', 'traffic', 'pm','ACS2024Pop'))
+
+# Check for NA values
+oc_filtered[is.na(oc_filtered$tract), ]
+oc_filtered[is.na(oc_filtered$diesel), ]
+oc_filtered[is.na(oc_filtered$pov), ]
+oc_filtered[is.na(oc_filtered$traffic), ]
+oc_filtered[is.na(oc_filtered$pm), ]
+oc_filtered[is.na(oc_filtered$ACS2024Pop), ]
+
+```
+
+Only two rows from the variables of interest have NA values. We can drop them for the sake of having a complete dataframe. 
+
+```{r}
+# Drop rows with NA values 
+oc_ready <- oc_filtered[-c(77, 613), ]
+
+# Check if NAs got dropped
+nrow(oc_ready)
+
+```
+
+Graph raw data 
+```{r}
+# Graph distribution of raw diesel data
+ggplot(oc_ready, 
+    aes(x = diesel)
+    ) +
+    geom_histogram(
+                bins = 40, 
+                fill = "grey", 
+                color = "white"
+                ) +
+  # TODO: confirm diesel units in the CalEnviroScreen 5.0 docs
+  labs(x = "Diesel PM (tons/yr)", 
+        y = "Number of tracts",
+       title = "Raw Diesel Distribution") +
+  theme_minimal()
+
+```
+
+Transform diesel into log(diesel)
+```{r}
+oc_transformed <- oc_ready |> 
+    mutate(
+        log_diesel = log(diesel)
+    )
+
+```
+
+Plot distribution of log transformed diesel 
+```{r}
+# Plot distriubtion using log_diesel
+ggplot(oc_transformed, 
+    aes(x = log_diesel)
+    ) +
+    geom_histogram(
+            bins = 40, 
+            fill = "cornflowerblue", 
+            color = "white"
+            ) +
+    labs(x = "log(Diesel PM)", 
+        y = NULL,
+       title = "Log-transformed") +
+  theme_minimal()
+
+```
