@@ -2,7 +2,7 @@ project:
   output-dir: docs
   execute-dir: project
   render:
-    - reports/blog_post.qmd
+    - blog_post.qmd
 
 execute:
-  freeze: auto
+  freeze: false
