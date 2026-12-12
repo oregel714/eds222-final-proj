@@ -1,5 +1,24 @@
-# Do better 
+---
+title: "Do better"
+subtitle: "EDS 222: Statistics in the Environment" 
+author: "Mark Oregel"
+date: 2026-12-11
+format: 
+    pdf: 
+        toc: true
+        code-fold: false
+execute:
+    warning: false
+---
+```{r}
+#| label: setup
+library(tidyverse)
+library(broom)
+library(patchwork)
+library(here)
 
+source(here("output", "clean_data.R"))
+```
 ## Background 
 
 My original idea for this data analysis project was to look at soil lead data in Santa Ana, CA, my hometown. In 2017, an investigative report was written regarding unsafe levels of lead in certain disadvantaged areas of Santa Ana, particularly in areas where children are present (Cabrera, 2017). The Orange County Environmental Justice group (OCEJ) created a movement called '¡Plo No Santa Ana!' where the group partnered with various organizations including the University of California of Irvine Department of Public Health and Jovenes Cultivando Cambios (Youth Cultivating Change) to gather soil samples in 2018. The results of the soil tests were conclusive and community effort was focussed on soil remediation in the areas affected by lead. 
@@ -35,14 +54,26 @@ The DAG displays the theoretical relationship between the two predictors (traffi
 
 ### Initial Data Exploration 
 
-Loading in the data required minimal cleaning. Thankfully. 
+After loading and cleaning the data, I plotted the distribution of the raw diesel data. 
 
+```{r}
+source(raw_plot)
+```
+Based on this visual, the raw diesel data is heavily skewed to the right. In order to visualize this properly, I decided to transform the raw diesel data into 'log_diesel' which puts the data on the log scale. The main assumption here, in the context of our model, is that each point of poverty multiplies diesel by the same percentage. This is more realistic as pollution varies by order of magnitude between tracts. This will mainly come into play when reporting the results of the models, but for now, this will allow me to visualize the data in a more symmetrical way. 
 
+```{r}
+source(diesel_plot)
+```
+This distribution looks more normally distributed, but with the log transformation, this would be considered log-normal instead which is centered around -3. When I model my variables, I will use log_diesel as this will allow me treat the differences between tracts as proportional (log) than absolute (raw). 
 
+## Statistical Models
 
+The statistical models that I've decided on are Ordinary Least Squares (OLS) linear regressions. Due to my response variable having been transformed into a log value, these models are considered *log-level* models. 
 
-- Model 1: $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \varepsilon_i$
-- Model 2: $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \beta_2 \text{traffic}_i + \varepsilon_i$
+- Simple Linear Regression (model 1): $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \varepsilon_i$
+
+- Multiple Linear Regression (model 2): $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \beta_2 \text{traffic}_i + \varepsilon_i$
+
 - where $\varepsilon_i \sim N(0, \sigma^2)$
 
 
