@@ -1,12 +1,61 @@
 # Do better 
 
-```{r}
-# Load necessary packages
-library(tidyverse) 
-library(janitor)
-library(gt)
+## Background 
+
+My original idea for this data analysis project was to look at soil lead data in Santa Ana, CA, my hometown. In 2017, an investigative report was written regarding unsafe levels of lead in certain disadvantaged areas of Santa Ana, particularly in areas where children are present (Cabrera, 2017). The Orange County Environmental Justice group (OCEJ) created a movement called '¡Plo No Santa Ana!' where the group partnered with various organizations including the University of California of Irvine Department of Public Health and Jovenes Cultivando Cambios (Youth Cultivating Change) to gather soil samples in 2018. The results of the soil tests were conclusive and community effort was focussed on soil remediation in the areas affected by lead. 
+
+I was, and still am, very inspired by this mission to look at pollution burdens that disproportionately affect disadvantaged communities. Thus, I decided to utilize data from the CalEnviroScreen 5.0 report to analyze potentially disproportionate pollution burdens on communities in poverty within Orange County. 
+
+### Question: 
+**Are higher-poverty tracts exposed to more diesel particulate matter?**
+
+To provide insight into this question, I utilized data from the publicly accessible CalEnviroScreen 5.0 mapping tool which identifies communities in California that are most affected by sources of pollution displayed via census tract data. 
+
+While not directly correlated to lead soil levels like the situation in Santa Ana, I wanted to explore an adjacent pollution burden that affects communities on the county level. A place like Orange County has many large freeways which run through it, and as of 2019, approximately 300,000 cars on a daily basis. Such volume includes large trucks which emit diesel particulate matter to communities along these freeways, many of which are often minority populations or classified under the poverty line (Ramirez et al., 2025). Thus, I chose this dataset as it possessed data on impoverished communities, diesel emissions, traffic, and populations. 
+
+### Variables of Interest: 
+- **Poverty:** Percentage of people living below twice the federal poverty level (tons/year)
+- **Traffic:** Traffic density, in vehicle-kilometers per hour per road-length, within 150 meters of the census tract boundary 
+- **Diesel PM:** Diesel PM emissions from on-road and non-road sources within and near populated blocks
+
+### Direct Acyclical Graph (DAG)
+```{mermaid}
+%%| label: fig-dag
+%%| fig-cap: "Causal relationships between poverty (POV) and diesel PM."
+flowchart LR
+    Traffic[Traffic - Predictor]
+    Poverty[Poverty - Predictor]
+    Diesel[Diesel - Response]
+    Traffic --> Diesel
+    Traffic --> Poverty
+    Poverty ==> Diesel
+
 ```
+The DAG displays the theoretical relationship between the two predictors (traffic density and poverty percentage) and the response variable (Diesel PM). The reason that the arrow from poverty is going into diesel is to imply that lower-income areas possess less ability to avoid harmful emissions due to historical zoning laws and the location of affordable housing (Ramirez et al., 2025). Traffic density is directly correlated to how diesel emissions enter low-income neighborhoods. Additionally, traffic is a confounding variable which means it has influence on both traffic density and poverty percentage. Thus, we will include it in a seperate model. 
+
+### Initial Data Exploration 
+
+Loading in the data required minimal cleaning. Thankfully. 
+
+
+
+
 
 - Model 1: $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \varepsilon_i$
 - Model 2: $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \beta_2 \text{traffic}_i + \varepsilon_i$
 - where $\varepsilon_i \sim N(0, \sigma^2)$
+
+
+
+
+
+
+
+
+
+### References 
+
+
+
+Ramirez, A. F., Proussaloglou, E., Loukaitou-Sideris, A., & Wasserman, J. L. (2025). Exposing Freeway Inequalities in the Suburbs: The Cases of Pasadena and Pacoima. Journal of Planning History. https://doi.org/10.1177_15385132241265974
+
