@@ -32,7 +32,18 @@ Mark Oregel
 ```
 ### Data
 
-1. Orange County Environmental Justice: [¡plo-no! Santa Ana. OCEJ. (n.d.).](https://www.ocej.org/plonosantana )
-2. Exposing Freeway Inequalities in the Suburbs: The cases of Pasadena and Pacoima
+1. California Office of Environmental Health Hazard Assessment. (2026). CalEnviroScreen 5.0 [Data set]. California Open Data. https://data.ca.gov/@california-office-of-environmental-health-hazard-assessment/calenviroscreen-5-0
+
+### References
+
+¡plo-no! Santa Ana. OCEJ. (n.d.). https://www.ocej.org/plonosantana 
+
+Ramirez, A. F., Proussaloglou, E., Loukaitou-Sideris, A., & Wasserman, J. L. (2025). Exposing Freeway Inequalities in the Suburbs: The Cases of Pasadena and Pacoima. Journal of Planning History. https://doi.org/10.1177_15385132241265974
+
+Jackman, M. (2020). Traffic Flow Map 2019. Maps.octa.net. https://maps.octa.net/portal/home/item.html?id=28a4ae4fb1e745d19178ec2946579a92 
+
+California Office of Environmental Health Hazard Assessment. (2026). CalEnviroScreen 5.0 [Data set]. California Open Data. https://data.ca.gov/@california-office-of-environmental-health-hazard-assessment/calenviroscreen-5-0
+
+
 
 
