@@ -1,14 +1,14 @@
 ### Analyzing extent of data
 
-```{r}
+
 # Load necessary packages
 library(tidyverse) 
 library(janitor)
 library(gt)
-```
+
 
 ## Clean data 
-```{r}
+
 # Load in dataframe
 cal_data <- read.csv('data/calenviroscreen50_070126.csv')
 
@@ -28,23 +28,16 @@ oc_filtered[is.na(oc_filtered$traffic), ]
 oc_filtered[is.na(oc_filtered$pm), ]
 oc_filtered[is.na(oc_filtered$ACS2024Pop), ]
 
-```
 
-Only two rows from the variables of interest have NA values. We can drop them for the sake of having a complete dataframe. 
-
-```{r}
 # Drop rows with NA values 
 oc_ready <- oc_filtered[-c(77, 613), ]
 
 # Check if NAs got dropped
 nrow(oc_ready)
 
-```
 
-Graph raw data 
-```{r}
 # Graph distribution of raw diesel data
-ggplot(oc_ready, 
+raw_plot <- ggplot(oc_ready, 
     aes(x = diesel)
     ) +
     geom_histogram(
@@ -58,21 +51,16 @@ ggplot(oc_ready,
        title = "Raw Diesel Distribution") +
   theme_minimal()
 
-```
 
-Transform diesel into log(diesel)
-```{r}
+# Transform diesel into log(diesel)
 oc_transformed <- oc_ready |> 
     mutate(
         log_diesel = log(diesel)
     )
 
-```
 
-Plot distribution of log transformed diesel 
-```{r}
 # Plot distriubtion using log_diesel
-ggplot(oc_transformed, 
+diesel_plot <- ggplot(oc_transformed, 
     aes(x = log_diesel)
     ) +
     geom_histogram(
@@ -85,26 +73,12 @@ ggplot(oc_transformed,
        title = "Log-transformed") +
   theme_minimal()
 
-```
 
-Making DAG 
-```{mermaid}
-%%| label: fig-dag
-%%| fig-cap: "Causal relationships between poverty (POV) and diesel PM."
-flowchart LR
-    Traffic --> Diesel
-    Traffic --> Poverty
-    Poverty ==> Diesel
-
-```
-
-Models 1 and 2
-```{r}
+# Models 1 and 2
 # Simple regression
 model_1 <- lm(log_diesel ~ pov, data = oc_transformed)
 
 # Multiple linear regression
 model_2 <- lm(log_diesel ~ pov + traffic, data = oc_transformed)
 
-```
 

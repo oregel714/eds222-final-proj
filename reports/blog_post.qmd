@@ -31,7 +31,7 @@ flowchart LR
     Poverty ==> Diesel
 
 ```
-The DAG displays the theoretical relationship between the two predictors (traffic density and poverty percentage) and the response variable (Diesel PM). The reason that the arrow from poverty is going into diesel is to imply that lower-income areas possess less ability to avoid harmful emissions due to historical zoning laws and the location of affordable housing (Ramirez et al., 2025). Traffic density is directly correlated to how diesel emissions enter low-income neighborhoods. Additionally, traffic is a confounding variable which means it has influence on both traffic density and poverty percentage. Thus, we will include it in a seperate model. 
+The DAG displays the theoretical relationship between the two predictors (traffic density and poverty percentage) and the response variable (Diesel PM). The reason that the arrow from poverty is going into diesel is to imply that lower-income areas possess less ability to avoid harmful emissions due to historical zoning laws and the location of affordable housing (Ramirez et al., 2025). Traffic density is directly correlated to how diesel emissions enter low-income neighborhoods. Additionally, traffic is a confounding variable which means it has influence on both traffic density and poverty percentage. Thus, we will include traffic density in a seperate model along with poverty percentage.
 
 ### Initial Data Exploration 
 
