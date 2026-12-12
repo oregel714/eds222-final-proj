@@ -10,7 +10,7 @@ library(gt)
 ## Clean data 
 
 # Load in dataframe
-cal_data <- read.csv('data/calenviroscreen50_070126.csv')
+cal_data <- read.csv(here::here("data", "calenviroscreen50_070126.csv"))
 
 # Filter to Orange County
 oc <- cal_data |> 
@@ -48,8 +48,9 @@ raw_plot <- ggplot(oc_ready,
   # TODO: confirm diesel units in the CalEnviroScreen 5.0 docs
   labs(x = "Diesel PM (tons/yr)", 
         y = "Number of tracts",
-       title = "Raw Diesel Distribution") +
+       title = "Raw Diesel Data Distribution") +
   theme_minimal()
+
 
 
 # Transform diesel into log(diesel)
@@ -70,7 +71,7 @@ diesel_plot <- ggplot(oc_transformed,
             ) +
     labs(x = "log(Diesel PM)", 
         y = NULL,
-       title = "Log-transformed") +
+       title = "Log-transformed Diesel Data") +
   theme_minimal()
 
 
