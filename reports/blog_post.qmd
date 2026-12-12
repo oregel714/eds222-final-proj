@@ -7,15 +7,6 @@ library(janitor)
 library(gt)
 ```
 
-
-```{r}
-# Load in data
-
-cal_data <- read.csv('data/calenviroscreen50_070126.csv')
-
-```
-
-# 
-```{r}
-
-```
+- Model 1: $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \varepsilon_i$
+- Model 2: $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \beta_2 \text{traffic}_i + \varepsilon_i$
+- where $\varepsilon_i \sim N(0, \sigma^2)$

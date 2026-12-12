@@ -98,7 +98,7 @@ flowchart LR
 
 ```
 
-Models 1 and 2 
+Models 1 and 2
 ```{r}
 # Simple regression
 model_1 <- lm(log_diesel ~ pov, data = oc_transformed)
@@ -107,3 +107,4 @@ model_1 <- lm(log_diesel ~ pov, data = oc_transformed)
 model_2 <- lm(log_diesel ~ pov + traffic, data = oc_transformed)
 
 ```
+
