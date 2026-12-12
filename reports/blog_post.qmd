@@ -16,6 +16,7 @@ library(tidyverse)
 library(broom)
 library(patchwork)
 library(here)
+library(gt)
 
 source(here("output", "clean_data.R"))
 ```
@@ -68,13 +69,30 @@ This distribution looks more normally distributed, but with the log transformati
 
 ## Statistical Models
 
-The statistical models that I've decided on are Ordinary Least Squares (OLS) linear regressions. Due to my response variable having been transformed into a log value, these models are considered *log-level* models. 
+The statistical models that I've decided on are Ordinary Least Squares (OLS) linear regressions. I chose these models as my response variable is continuous Due to my response variable having been transformed into a log value, these models are considered *log-level* models. 
+The following models explore how diesel emissions change with tract poverty. Model 1 explores poverty alone and Model 2 adds traffic as an additional predictor (and because it's a confounding variable). 
 
 - Simple Linear Regression (model 1): $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \varepsilon_i$
 
 - Multiple Linear Regression (model 2): $\log(\text{diesel}_i) = \beta_0 + \beta_1 \text{pov}_i + \beta_2 \text{traffic}_i + \varepsilon_i$
 
 - where $\varepsilon_i \sim N(0, \sigma^2)$
+
+In both models, beta1 is the expected change in log(diesel) for a 1-point increase in poverty. For model 2, beta2 is the expected change in log(diesel) for each additional vehicle-kilometer per hour per kilometer of road length in traffic assuming all else is held constant. Exponentiating both beta1 and beta2 will allow us to get the percentages of each beta. 
+
+### Limitations 
+
+The CalEnviroScreen 5.0 report includes numerous pollution variables which can have the potential of influencing one another. Making a DAG of all the variables would be too complex for the scope of this assignment so I kept it at three with traffic being the confounding variable of poverty and diesel PM. Additionally, diesel PM has the potential to influence the poverty variable meaning the relationship can go both ways. This would require a separate set of models to analyze. Lastly, the data is using census tracts which don't apply at the individual level means generalization is taking place over large areas. 
+
+## Inferenece
+
+
+
+
+
+
+
+
 
 
 
